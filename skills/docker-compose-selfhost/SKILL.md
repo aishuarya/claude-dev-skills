@@ -8,7 +8,11 @@ description: Package an application so others can self-host it with Docker Compo
 ## Dockerfile
 
 - Multi-stage build: build tools in the first stage, only the runtime in the last.
-- Pin base image versions. Run as a non-root user.
+- Use trusted, small base images. Pin versions, ideally by digest, and automate updates.
+- Run as a non-root user with an explicit UID. Use exec-form `CMD`.
+- Copy dependency manifests before source to use the build cache. Prefer `COPY` to `ADD`.
+- Put `apt-get update` and `install` in one `RUN`. Never put secrets in `ENV`, `ARG` or layers.
+- One concern per container.
 - Add a `.dockerignore` that excludes `.git`, `.env`, `node_modules` and build output.
 
 ## Compose
